@@ -1,0 +1,16 @@
+node_modules/
+flybee-backend/node_modules/
+flybee-frontend/node_modules/
+npm-debug.log*
+*.log
+logs
+logs/*
+*.env
+flybee-backend/.env
+.env
+.DS_Store
+coverage/
+dist/
+build/
+.vscode/
+.trae/

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyBee - Book Flights, Trains & Buses</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><span>🐝</span> FlyBee</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="flights.html"><i class="fas fa-plane"></i> Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trains.html"><i class="fas fa-train"></i> Trains</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="buses.html"><i class="fas fa-bus"></i> Buses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tours.html"><i class="fas fa-map-marked-alt"></i> Tours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hotels.html"><i class="fas fa-hotel"></i> Hotels</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div id="loginLink">
+                        <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                    <div id="userDropdown" class="dropdown" style="display: none;">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                            <li><a class="dropdown-item" href="dashboard.html">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="admin.html">Admin Panel</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="auth.logout()">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center text-white">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Where do you want to go?</h1>
+            <p class="lead mb-5">Book Flights, Trains, and Buses at the best prices with 🐝 FlyBee</p>
+        </div>
+    </section>
+
+    <!-- Search Container -->
+    <div class="container mb-5">
+        <div class="search-container">
+            <ul class="nav nav-pills mb-4 justify-content-center" id="searchTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="flights-tab" data-bs-toggle="pill" data-bs-target="#flights" type="button" role="tab"><i class="fas fa-plane"></i> Flights</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="trains-tab" data-bs-toggle="pill" data-bs-target="#trains" type="button" role="tab"><i class="fas fa-train"></i> Trains</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="buses-tab" data-bs-toggle="pill" data-bs-target="#buses" type="button" role="tab"><i class="fas fa-bus"></i> Buses</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tours-tab" data-bs-toggle="pill" data-bs-target="#tours" type="button" role="tab"><i class="fas fa-map-marked-alt"></i> Tours</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="hotels-tab" data-bs-toggle="pill" data-bs-target="#hotels" type="button" role="tab"><i class="fas fa-hotel"></i> Hotels</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="searchTabsContent">
+                <!-- Flights Form -->
+                <div class="tab-pane fade show active" id="flights" role="tabpanel">
+                    <form id="flightSearchForm" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">From (Airport Code)</label>
+                            <input type="text" name="from" class="form-control" placeholder="e.g. DEL" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">To (Airport Code)</label>
+                            <input type="text" name="to" class="form-control" placeholder="e.g. BOM" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Departure Date</label>
+                            <input type="date" name="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Travellers</label>
+                            <select name="travellers" class="form-select">
+                                <option value="1">1 Traveller</option>
+                                <option value="2">2 Travellers</option>
+                                <option value="3">3 Travellers</option>
+                                <option value="4">4+ Travellers</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Search Flights</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Trains Form -->
+                <div class="tab-pane fade" id="trains" role="tabpanel">
+                    <form id="trainSearchForm" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">From Station</label>
+                            <input type="text" name="from" class="form-control" placeholder="e.g. New Delhi" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">To Station</label>
+                            <input type="text" name="to" class="form-control" placeholder="e.g. Mumbai Central" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Travel Date</label>
+                            <input type="date" name="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Class</label>
+                            <select name="class" class="form-select">
+                                <option value="All">All Classes</option>
+                                <option value="1A">AC First Class (1A)</option>
+                                <option value="2A">AC 2 Tier (2A)</option>
+                                <option value="3A">AC 3 Tier (3A)</option>
+                                <option value="SL">Sleeper (SL)</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Search Trains</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Buses Form -->
+                <div class="tab-pane fade" id="buses" role="tabpanel">
+                    <form id="busSearchForm" class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">From City</label>
+                            <input type="text" name="from" class="form-control" placeholder="e.g. Bangalore" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">To City</label>
+                            <input type="text" name="to" class="form-control" placeholder="e.g. Hyderabad" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Travel Date</label>
+                            <input type="date" name="date" class="form-control" required>
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Search Buses</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tours Form -->
+                <div class="tab-pane fade" id="tours" role="tabpanel">
+                    <form class="row g-3 justify-content-center">
+                        <div class="col-md-6">
+                            <label class="form-label">Search for a destination</label>
+                            <input type="text" class="form-control" placeholder="e.g. Goa, Kashmir, Ladakh">
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <a href="tours.html" class="btn btn-primary btn-lg px-5">Explore Tour Packages</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Hotels Form -->
+                <div class="tab-pane fade" id="hotels" role="tabpanel">
+                    <form class="row g-3 justify-content-center">
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" placeholder="e.g. Delhi, Mumbai">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Check-in Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <a href="hotels.html" class="btn btn-primary btn-lg px-5">Search Hotels</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="container my-5 py-5">
+        <h2 class="text-center mb-5 fw-bold">Why Choose 🐝 FlyBee?</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+                    <h4>Instant Booking</h4>
+                    <p class="text-muted">Get your tickets instantly confirmed without any hassle.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <i class="fas fa-tags fa-3x text-primary mb-3"></i>
+                    <h4>Best Prices</h4>
+                    <p class="text-muted">We offer the most competitive prices in the travel market.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                    <h4>24/7 Support</h4>
+                    <p class="text-muted">Our dedicated team is here to help you around the clock.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto">
+        <div class="container text-center">
+            <div class="mb-4">
+                <h3>🐝 FlyBee</h3>
+                <p>Your one-stop destination for all travel needs.</p>
+                <div class="social-links">
+                    <a href="#" class="text-white mx-2"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-white mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white mx-2"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="college-disclaimer">
+                <p>&copy; 2026 FlyBee. All rights reserved.</p>
+                <p><strong>🎓 College Disclaimer:</strong> FlyBee is an educational demo project. No real ticket booking is performed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

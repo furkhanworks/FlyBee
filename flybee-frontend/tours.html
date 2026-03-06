@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyBee - Tour Packages</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><span>🐝</span> FlyBee</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="flights.html"><i class="fas fa-plane"></i> Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trains.html"><i class="fas fa-train"></i> Trains</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="buses.html"><i class="fas fa-bus"></i> Buses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="tours.html"><i class="fas fa-map-marked-alt"></i> Tours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hotels.html"><i class="fas fa-hotel"></i> Hotels</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div id="loginLink">
+                        <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                    <div id="userDropdown" class="dropdown" style="display: none;">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                            <li><a class="dropdown-item" href="dashboard.html">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="admin.html">Admin Panel</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="auth.logout()">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section for Tours -->
+    <section class="hero-section text-center text-white py-5" style="background: linear-gradient(rgba(0, 43, 91, 0.7), rgba(0, 43, 91, 0.7)), url('https://source.unsplash.com/1600x900/?india-travel'); background-size: cover; background-position: center;">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Explore Incredible India</h1>
+            <p class="lead mb-5">Handpicked tour packages for an unforgettable experience.</p>
+        </div>
+    </section>
+
+    <!-- Tour Packages Section -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Our Popular Tour Packages</h2>
+        <div class="row" id="tourPackagesContainer">
+            <!-- Tour cards will be loaded here -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading amazing tour packages...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Detail Modal -->
+    <div class="modal fade" id="tourDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tourModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="tourCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+                        <div class="carousel-inner" id="tourModalCarouselInner">
+                            <!-- Images will be loaded here -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#tourCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#tourCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <p class="text-muted" id="tourModalLocation"></p>
+                    <h6 class="fw-bold">Description:</h6>
+                    <p id="tourModalDescription"></p>
+                    <h6 class="fw-bold">Itinerary:</h6>
+                    <ul class="list-group mb-3" id="tourModalItinerary">
+                        <!-- Itinerary will be loaded here -->
+                    </ul>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Includes:</h6>
+                            <ul class="list-unstyled">
+                                <li id="tourModalHotel"><i class="fas fa-hotel me-2"></i> Hotel Stay</li>
+                                <li id="tourModalMeals"><i class="fas fa-utensils me-2"></i> Meals</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <h5 class="fw-bold text-primary">Price: <span id="tourModalPrice"></span></h5>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-lg" id="bookTourBtn">Book This Tour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto">
+        <div class="container text-center">
+            <div class="college-disclaimer">
+                <p>&copy; 2026 FlyBee. All rights reserved.</p>
+                <p><strong>🎓 College Disclaimer:</strong> FlyBee is an educational demo project. No real ticket booking is performed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/tours.js"></script>
+</body>
+</html>
